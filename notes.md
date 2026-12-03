@@ -7,3 +7,10 @@
 - Dynamic typing: variables are labels, but "5" + 3 still fails (no silent conversion)
 - input() always returns a string, so convert with int()
 - Ternary reads like English: "Yes" if premium else "No"
+
+## Night 3
+- list = List<T>, dict = Dictionary, tuple = immutable record, set = HashSet
+- Negative indexes: apps[-1] is the last item
+- A list of dicts is exactly the shape of JSON from an API
+- Set intersection (&) found premium connectors in one line
+- nested quotes in f-strings only work since 3.12
