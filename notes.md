@@ -20,3 +20,8 @@
 - Counter() replaced a 4-line counting loop
 - enumerate() gives index + item, so no manual i++
 - Rule: if a comprehension needs a second read, write a loop instead
+
+## Night 5
+- Conventional commits: feat/fix/docs/chore/refactor
+- .gitignore keeps __pycache__, .venv and .env out of the repo
+- Wrote README + first LinkedIn post (learning in public)
