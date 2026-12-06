@@ -14,3 +14,9 @@
 - A list of dicts is exactly the shape of JSON from an API
 - Set intersection (&) found premium connectors in one line
 - nested quotes in f-strings only work since 3.12
+
+## Night 4
+- Comprehensions = LINQ: [select for x in source if where]
+- Counter() replaced a 4-line counting loop
+- enumerate() gives index + item, so no manual i++
+- Rule: if a comprehension needs a second read, write a loop instead
