@@ -25,3 +25,9 @@
 - Conventional commits: feat/fix/docs/chore/refactor
 - .gitignore keeps __pycache__, .venv and .env out of the repo
 - Wrote README + first LinkedIn post (learning in public)
+
+## Night 6
+- def name(arg: type = default) -> return_type: same shape as a C# method
+- Type hints are NOT enforced at runtime; Pylance (basic mode) gives C#-style warnings
+- Never use a list/dict as a default argument: use None (defaults are created once)
+- if __name__ == "__main__": is Python's Main()
