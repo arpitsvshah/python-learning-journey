@@ -1,4 +1,15 @@
-apps = [
+from typing import TypedDict
+
+
+class App(TypedDict):
+    name: str
+    type: str
+    owner: str
+    env: str
+    connectors: list[str]
+
+
+apps:list[App] = [
     {"name": "Leave Request",   "type": "Canvas",       "owner": "alice", "env": "PROD", "connectors": ["SharePoint", "Office 365 Users"]},
     {"name": "Expense Claims",  "type": "Model-driven", "owner": "bob",   "env": "PROD", "connectors": ["Dataverse"]},
     {"name": "Asset Tracker",   "type": "Canvas",       "owner": "alice", "env": "DEV",  "connectors": ["SharePoint", "SQL Server"]},
@@ -10,7 +21,7 @@ print(f"total apps: {len(apps)}")
 print(f"first app: {apps[0]["name"]} (Owner: {apps[0]["owner"]})")
 print(f"Last app: {apps[-1]["name"]}")
 
-allconnectors = set()
+allconnectors:set[str] = set()
 for app in apps: allconnectors.update(app["connectors"])
 print(f"Connectors in use: {sorted(allconnectors)}")
 
@@ -19,14 +30,14 @@ for app in apps:
     premium_used = PREMIUM & set(app["connectors"])
     if premium_used: print(f"\"{app["name"]}\" uses premium connector(s) {', '.join(sorted(premium_used))}")
 
-apps_per_owner = {}
+apps_per_owner:dict[str,int] = {}
 for app in apps:
     owner = app["owner"]
     apps_per_owner[owner] = apps_per_owner.get(owner,0) + 1
 print(f"""Apps per owner:
       {apps_per_owner}""")
 
-env_info = {"PROD","UK SOUTH", True}
+env_info = ("PROD","UK SOUTH", True)
 env_name, region, is_managed = env_info
 print(f"{env_name} is in {region}, managed {is_managed}")
 
@@ -35,8 +46,8 @@ for app in apps:
     if app["env"] == "PROD":
         print(f"{app["name"]}")
 
-prod_owners = set()
-dev_owners = set()
+prod_owners:set[str] = set()
+dev_owners:set[str] = set()
 for app in apps:
     if app["env"] == "PROD":
         prod_owners.add(app["owner"])

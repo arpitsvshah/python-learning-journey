@@ -1,16 +1,57 @@
 from collections import Counter
-apps = [
-    {"name": "Leave Request",   "type": "Canvas",       "owner": "alice", "env": "PROD", "connectors": ["SharePoint", "Office 365 Users"]},
-    {"name": "Expense Claims",  "type": "Model-driven", "owner": "bob",   "env": "PROD", "connectors": ["Dataverse"]},
-    {"name": "Asset Tracker",   "type": "Canvas",       "owner": "alice", "env": "DEV",  "connectors": ["SharePoint", "SQL Server"]},
-    {"name": "Visitor Sign-in", "type": "Canvas",       "owner": "carol", "env": "PROD", "connectors": ["Dataverse", "HTTP"]},
-    {"name": "test", "type":"Canvas", "owner":"alice", "env":"PROD", "connectors":["Excel Online (Business)"]}
+from typing import TypedDict
+
+
+class App(TypedDict):
+    name: str
+    type: str
+    owner: str
+    env: str
+    connectors: list[str]
+
+
+apps: list[App] = [
+    {
+        "name": "Leave Request",
+        "type": "Canvas",
+        "owner": "alice",
+        "env": "PROD",
+        "connectors": ["SharePoint", "Office 365 Users"],
+    },
+    {
+        "name": "Expense Claims",
+        "type": "Model-driven",
+        "owner": "bob",
+        "env": "PROD",
+        "connectors": ["Dataverse"],
+    },
+    {
+        "name": "Asset Tracker",
+        "type": "Canvas",
+        "owner": "alice",
+        "env": "DEV",
+        "connectors": ["SharePoint", "SQL Server"],
+    },
+    {
+        "name": "Visitor Sign-in",
+        "type": "Canvas",
+        "owner": "carol",
+        "env": "PROD",
+        "connectors": ["Dataverse", "HTTP"],
+    },
+    {
+        "name": "test",
+        "type": "Canvas",
+        "owner": "alice",
+        "env": "PROD",
+        "connectors": ["Excel Online (Business)"],
+    },
 ]
 
 PREMIUM = {"SQL Server", "HTTP", "Dataverse"}
 
 # 1. LIST comprehension: Where + Select
-prod_names = [app["name"] for app in apps if app["env"]=="PROD"]
+prod_names = [app["name"] for app in apps if app["env"] == "PROD"]
 print(f"Production apps: {', '.join(prod_names)}")
 
 # 2. SET comprehension with two 'for's: SelectMany + Distinct
@@ -48,17 +89,19 @@ ranked = sorted(apps, key=lambda app: len(app["connectors"]), reverse=True)
 print("\nApps ranked by connector count:")
 for rank, app in enumerate(ranked, start=1):
     print(f"  {rank}. {app['name']} ({len(app['connectors'])})")
-    
-#Canvas apps owned by alice.
+
+# Canvas apps owned by alice.
 apps_alice = [app["name"] for app in apps if app["owner"] == "alice"]
 print(f"Apps owned by Alice: {', '.join(apps_alice)}")
 
-#Challenge: build a dict that maps each owner to a list of their app names, like {"alice": ["Leave Request", "Asset Tracker"], ...}. Hint: a dict comprehension with a list comprehension inside it. Loop over the unique owners.
+# Challenge: build a dict that maps each owner to a list of their app names, like {"alice": ["Leave Request", "Asset Tracker"], ...}. Hint: a dict comprehension with a list comprehension inside it. Loop over the unique owners.
 unique_owners = {app["owner"] for app in apps}
 print(f"owners: {unique_owners}")
 
-owners_apps = {owner: ', '.join([app["name"] for app in apps if app["owner"] == owner])
-               for owner in unique_owners}
+owners_apps = {
+    owner: ", ".join([app["name"] for app in apps if app["owner"] == owner])
+    for owner in unique_owners
+}
 print("\nOwners and apps")
-for key,value in owners_apps.items():
+for key, value in owners_apps.items():
     print(key, "=", value)
