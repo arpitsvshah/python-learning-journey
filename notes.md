@@ -31,3 +31,14 @@
 - Type hints are NOT enforced at runtime; Pylance (basic mode) gives C#-style warnings
 - Never use a list/dict as a default argument: use None (defaults are created once)
 - if __name__ == "__main__": is Python's Main()
+
+## Night 7
+- try / except / else / finally = try / catch / finally; else runs only if no error
+- Catch specific errors (except ValueError), never a bare except
+- raise = throw; read a traceback bottom-up (last line = what went wrong)
+- with path.open(...) as f: = using, so the file closes automatically
+- CSV on Windows needs newline=""; DictReader returns every value as str
+- TypedDict gives dicts a typed shape (like a DTO), checked by the editor only
+- Don't name variables min/max: they hide the built-in functions
+- Chained comparison: if 1 <= n <= 5000 (not possible in C#)
+- * in a parameter list forces keyword-only arguments

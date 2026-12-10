@@ -1,0 +1,6 @@
+name,type,owner,env,connectors
+Leave Request,Canvas,alice,PROD,SharePoint;Office 365 Users
+Expense Claims,Model-driven,bob,PROD,Dataverse
+Asset Tracker,Canvas,alice,DEV,SharePoint;SQL Server
+Visitor Sign-in,Canvas,carol,PROD,Dataverse;HTTP
+test,Canvas,alice,PROD,Excel Online (Business)
