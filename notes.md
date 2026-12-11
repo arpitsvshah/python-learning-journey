@@ -42,3 +42,11 @@
 - Don't name variables min/max: they hide the built-in functions
 - Chained comparison: if 1 <= n <= 5000 (not possible in C#)
 - * in a parameter list forces keyword-only arguments
+
+## Night 8
+- Ollama runs LLMs fully locally: no cloud, no API key, data stays on the laptop
+- Intel iGPUs are skipped by default; OLLAMA_VULKAN=1 + OLLAMA_IGPU_ENABLE=1 moved qwen3:8b from CPU to GPU
+- Result: 8 → 16 tokens/s (about 2× faster); `ollama ps` shows which device is in use
+- Env vars are only read at startup: quit from the tray and restart
+- Qwen3 "thinks" before answering; think=False gives much shorter answers
+- Ollama has a local REST API (port 11434): urllib + json = HttpClient + JsonSerializer
