@@ -50,3 +50,11 @@
 - Env vars are only read at startup: quit from the tray and restart
 - Qwen3 "thinks" before answering; think=False gives much shorter answers
 - Ollama has a local REST API (port 11434): urllib + json = HttpClient + JsonSerializer
+
+## Night 9
+- date.fromisoformat() parses "2026-12-08"; subtracting dates gives a timedelta (.days = TimeSpan.Days)
+- f"{name:<20}" pads/aligns text, like C# $"{name,-20}"
+- Literal["a", "b"] restricts a parameter to exact strings (Pylance catches typos)
+- enumerate(rows, start=2) gives real CSV line numbers for error messages
+- x or "default" handles empty strings neatly
+- Skipping bad rows with try/except + continue keeps a report running on messy data
