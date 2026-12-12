@@ -96,7 +96,7 @@ def main() -> None:
     print_counter("By environment:", count_by(resources, "environment"))
     print_counter("By owner:", count_by(resources, "owner"))
 
-    print("\nFlows turned off:")
+    print(f"\nFlows turned off ({sum(f['state'] == 'Off' for f in flows)}):")
     for flow in flows:
         if flow["state"] == "Off":
             print(f"    Flow name: {flow['name']} ({flow['owner'] or "no owner"})")
