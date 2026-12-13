@@ -56,7 +56,7 @@ def stale(
     resources: list[Resource], today: date, days: int = STALE_DAYS
 ) -> list[Resource]:
     """Resources not used for more than `days` days."""
-    return [r for r in resources if (today - r["last_used"]).days > STALE_DAYS]
+    return [r for r in resources if (today - r["last_used"]).days > days]
 
 
 def orphaned(resources: list[Resource]) -> list[Resource]:
