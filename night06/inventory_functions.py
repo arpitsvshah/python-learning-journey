@@ -84,7 +84,7 @@ def env_summary(apps: list[App], env: str) -> tuple[int, int]:
 
 
 def apps_using(apps: list[App], connector: str) -> list[str]:
-    """Names of apps that uses  provided connector"""
+    """Names of apps that uses provided connector"""
     return [app["name"] for app in apps if connector in app["connectors"]]
 
 

@@ -55,7 +55,7 @@ FIELDS = ["name", "type", "owner", "env", "connectors"]
 
 
 def ask_int(prompt: str) -> int:
-    """Keep asking until the user types a while number"""
+    """Keep asking until the user types a whole number"""
     while True:
         text = input(prompt)
         try:
@@ -65,7 +65,7 @@ def ask_int(prompt: str) -> int:
 
 
 def ask_int_range(prompt: str, *, minimum: int, maximum: int) -> int:
-    """Keep asking until the user types a while number"""
+    """Keep asking until the user types a whole number"""
     while True:
         number = ask_int(prompt)
         if minimum <= number <= maximum:
@@ -75,7 +75,7 @@ def ask_int_range(prompt: str, *, minimum: int, maximum: int) -> int:
 
 
 def save_apps(apps: list[App], path: Path) -> None:
-    """Write apps to CSV. Connectos are joined with ';' into one column."""
+    """Write apps to CSV. Connectors are joined with ';' into one column."""
     with path.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=FIELDS)
         writer.writeheader()
