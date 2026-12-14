@@ -15,7 +15,7 @@ class GenerateRequest(TypedDict):
 
 payload: GenerateRequest = {
     "model": "qwen3:8b",
-    "prompt": "In one sentence: what is a playwright Software Testing tool?",
+    "prompt": "In one sentence: what is a Power Automate?",
     "stream": False,
     "think": False,
 }
