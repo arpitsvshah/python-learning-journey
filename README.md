@@ -5,28 +5,39 @@ I'm a Power Platform / SharePoint / .NET developer learning Python **in public**
 
 **Goal:** use Python + local AI to automate Power Platform governance, development and support.
 
+## ⭐ Highlights so far
+- **Local AI, fully offline** ([night08](night08/)): Qwen3 8B running on my laptop with Ollama, called from Python over localhost. Enabling the Arc 140V integrated GPU doubled the speed: **8 → 16 tokens/s**.
+- **Inventory report** ([night09](night09/)): reads an app and flow export and flags stale, turned-off and orphaned resources.
+
 ## 🗺️ Roadmap
-| Weeks | Focus |
-|---|---|
-| 1–3 | Python fundamentals, pandas |
-| 4 | Governance report + local AI summary |
-| 5–7 | Dataverse & Graph APIs, AI failed-flow analyser |
-| 8–9 | FastAPI + Power Apps custom connector |
-| 10–12 | RAG policy bot + AI agent (running locally) |
+| Weeks | Focus | Status |
+|---|---|---|
+| 1–2 | Python fundamentals, functions, files, first local AI | ✅ Done |
+| 3 | Tooling (venv, pip), classes, pandas | ⏳ Next |
+| 4 | Governance report + local AI summary | |
+| 5–7 | Dataverse & Graph APIs, AI failed-flow analyser | |
+| 8–9 | FastAPI + Power Apps custom connector | |
+| 10–12 | RAG policy bot + AI agent (running locally) | |
 
 ## ✅ Progress
-| Night | Topic | Code |
+| Night | Topic | Code / post |
 |---|---|---|
 | 1 | Setup, first script | [night01](night01/) |
 | 2 | Variables, strings, input | [night02](night02/) |
 | 3 | Lists, dicts, tuples, sets | [night03](night03/) |
 | 4 | Loops & comprehensions (Python's LINQ) | [night04](night04/) |
+| 5 | 📣 Week 1 write-up | [Blog: Learning Python as a Power Platform developer](https://arpitshah.me/learning-python-power-platform-developer/) |
+| 6 | Functions, type hints, default & keyword arguments | [night06](night06/) |
+| 7 | Exceptions, CSV files, TypedDict | [night07](night07/) |
+| 8 | 🤖 Local LLM with Ollama: CPU vs GPU benchmark | [night08](night08/) |
+| 9 | Inventory report: stale, turned-off and orphaned resources | [night09](night09/) |
+| 10 | 📣 Week 2 write-up | [Blog: C# vs Python, 5 things that caught me out](https://arpitshah.me/c-vs-python-5-things-that-caught-me-out/) |
 
 ## 💡 C# → Python notes
-See [notes.md](notes.md) for what surprised me as a C# developer.
+Nightly notes on what's different coming from C#: [notes.md](notes.md)
 
 ## 🛠️ Stack
-Python 3.15 · VS Code · Git/GitHub · (coming soon) pandas, FastAPI, Ollama
+Python 3.15 · VS Code · Git/GitHub · Ollama (Qwen3 8B, local) · coming next: pandas, FastAPI
 
 ## 🤝 Connect
-[LinkedIn](https://www.linkedin.com/in/arpitsshah)
+[LinkedIn](https://www.linkedin.com/in/arpitsshah) · [Blog](https://arpitshah.me)
