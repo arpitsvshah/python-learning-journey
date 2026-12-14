@@ -58,3 +58,10 @@
 - enumerate(rows, start=2) gives real CSV line numbers for error messages
 - x or "default" handles empty strings neatly
 - Skipping bad rows with try/except + continue keeps a report running on messy data
+
+## Night 10: Week 2 recap
+- "5" + 3 → TypeError (no silent conversion, unlike C# "53")
+- list.index(x) raises ValueError; use `x in list` to check existence
+- Default args are created once: use None, never [] or {}
+- Type hints are for the editor; runtime doesn't enforce them
+- Chained comparisons: 1 <= n <= 5000
