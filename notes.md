@@ -65,3 +65,30 @@
 - Default args are created once: use None, never [] or {}
 - Type hints are for the editor; runtime doesn't enforce them
 - Chained comparisons: 1 <= n <= 5000
+
+## Night 11 — venv, pip, requirements.txt, modules & packages
+
+**Environments**
+- A venv is a per-project Python + its own packages (like `bin/obj` — rebuilt, never committed). Without one, every project shares one global pile of packages.
+- Create: `python -m venv .venv` · Activate: `.venv\Scripts\Activate.ps1` → prompt shows `(.venv)`.
+- Creating a venv does **not** activate it. Before `pip install`, check for `(.venv)` or run `python -c "import sys; print(sys.prefix)"` — mine went into global Python once by mistake.
+- Use `python -m pip`, not `pip`, so packages go into the Python that's active.
+- VS Code: Ctrl+Shift+P → Python: Select Interpreter → `.venv`; new terminals then activate it automatically.
+- "Unable to copy ... python.exe" = the venv's python.exe was still running (VS Code had started it). Stop that process, delete `.venv`, create again.
+
+**Dependencies**
+- `requirements.txt` = PackageReferences / lock file. `pip freeze` pins the package *and* its dependencies (rich → markdown-it-py, mdurl, pygments).
+- `python -m pip install -r requirements.txt` rebuilds the env from scratch, like `dotnet restore`.
+
+**Modules & packages**
+- Module = one `.py` file (file name is the namespace). Package = folder with `__init__.py`.
+- `__init__.py` + `__all__` define the package's public API, so callers write `from inventory_tools import load_inventory`.
+- Relative imports (`from .loader import Resource`) only work when the file runs as part of the package.
+  - `python inventory_tools/report.py` → ImportError (no parent package).
+  - `python -m inventory_tools.report` → works, but warns if `__init__.py` already imported it (module loaded twice).
+  - Clean way: add `__main__.py` (Python's `Program.cs`) and run `python -m inventory_tools`.
+
+**Bits from the challenge**
+- `Counter` returns 0 for a missing key (C# `Dictionary` would throw `KeyNotFoundException`).
+- `set(a) | set(b)` = all keys from both.
+- Sort by several things with a tuple key: `key=lambda o: (-total, o)` → highest total first, then name A→Z.
