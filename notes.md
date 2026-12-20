@@ -92,3 +92,31 @@
 - `Counter` returns 0 for a missing key (C# `Dictionary` would throw `KeyNotFoundException`).
 - `set(a) | set(b)` = all keys from both.
 - Sort by several things with a tuple key: `key=lambda o: (-total, o)` → highest total first, then name A→Z.
+
+## Night 12 — classes, @dataclass, duck typing
+
+**Classes**
+- `self` is always written as the first parameter (C# `this` is implicit). `__init__` sets the fields. No `new`: call the class, `Environment("PROD")`.
+- `@property` = get-only property (`prod.count`, no brackets).
+- `__repr__` = debug ToString. Should look like the constructor call: `Environment(name='PROD', region='UK')`.
+- `_name` = private by convention only; Python doesn't enforce it.
+- `f"{x!r}"` uses repr() instead of str(): strings keep their quotes, so empty strings and stray spaces show up. `f"{x=}"` prints `x='value'`.
+
+**@dataclass (≈ C# record)**
+- Generates `__init__`, `__repr__` and `__eq__` from the fields. `frozen=True` = immutable → `FrozenInstanceError` on assignment.
+- `frozen` only blocks reassigning a field; a list inside can still be appended to (like `readonly List<T>`).
+- Mutable default `= []` → `ValueError` when the class is defined. Use `field(default_factory=list[Resource])` so each object gets its own list (`list[Resource]` instead of bare `list` stops Pylance's "partially unknown" warning).
+- `field(repr=False)` hides a field from the repr; `init=False` keeps it out of the constructor.
+- If the class defines its own `__repr__`, @dataclass leaves it alone.
+- `==` on a dataclass compares values; on a plain class it's reference equality. `is` = ReferenceEquals.
+
+**@classmethod**
+- First parameter `cls` = the class itself (`self` = the object). `Resource.from_row(row)` → `cls(...)` builds a new Resource. Like a C# static factory.
+- `cls(...)` instead of `Resource(...)` means subclasses get the right type back for free.
+- `@staticmethod` gets neither self nor cls: a plain helper inside the class.
+
+**Duck typing + Protocol (≈ interface)**
+- Any object with the right method works; classes never declare an interface. "If it quacks like a duck…"
+- `class Exporter(Protocol)` describes the shape; Pylance checks it while typing. Python doesn't check it at runtime: a wrong object gives `AttributeError` only when the method is called.
+- `...` = placeholder body, "signature only" (like `;` on a C# interface member). `pass` = "intentionally does nothing".
+- New output = new class with `export()`; `run_export` doesn't change (open/closed).
