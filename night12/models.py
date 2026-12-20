@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
-STALE_DAYS = 120
+STALE_DAYS = 90
 
 
 @dataclass(frozen=True)
