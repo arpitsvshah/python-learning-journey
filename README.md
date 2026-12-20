@@ -32,7 +32,8 @@ I'm a Power Platform / SharePoint / .NET developer learning Python **in public**
 | 8 | 🤖 Local LLM with Ollama: CPU vs GPU benchmark | [night08](night08/) |
 | 9 | Inventory report: stale, turned-off and orphaned resources | [night09](night09/) |
 | 10 | 📣 Week 2 write-up | [Blog: C# vs Python, 5 things that caught me out](https://arpitshah.me/c-vs-python-5-things-that-caught-me-out/) |
-! 11 ! .venv, pip, requirements.txt, modules & packages | [night11](night11/) |
+| 11 | .venv, pip, requirements.txt, modules & packages | [night11](night11/) |
+| 12 | Classes, @dataclass, duck typing (Protocol) | [night12](night12/) |
 
 ## 💡 C# → Python notes
 Nightly notes on what's different coming from C#: [notes.md](notes.md)
