@@ -149,3 +149,31 @@
 - `read_excel` / `to_excel` need `openpyxl`. `index=False` leaves out the row labels.
 - `>>>` is the Python prompt, `PS>` is PowerShell: start `python` before pasting Python code.
 - Booleans are `True` / `False` (capitalised, unlike C#).
+
+## Night 14 — groupby, merge, Excel export
+
+**groupby (LINQ `GroupBy` / Power Query Group By)**
+- `df.groupby("environment").size()` counts the rows in each group.
+- groupby drops blank keys by default. Use `dropna=False` to keep them.
+- `.size()` returns a Series; `.reset_index(name="count")` turns it into a DataFrame with normal columns.
+- `as_index=False` also keeps the group name as a normal column.
+
+**agg**
+- Pattern: `new_column=("source_column", "calculation")`, e.g. `items=("name", "count")`.
+- `"count"` skips blanks, `"size"` counts every row, `"nunique"` is a distinct count.
+
+**merge (SQL JOIN / Power Query Merge)**
+- `df.merge(owners, on="owner", how="left")` keeps every row on the left; no match gives `NaN`.
+- The default is an inner join, which loses unmatched rows.
+- Different key names: `left_on="owner", right_on="username"`, or rename the column first.
+- `validate="m:1"` raises `MergeError` if the lookup table has duplicate keys.
+
+**query**
+- `full.query("status == 'Left'")` is the same as `full[full["status"] == "Left"]`.
+- Inside the text you can use `and` / `or`, and `@` for a Python variable: `days_unused > @STALE_DAYS`.
+
+**Excel export**
+- `with pd.ExcelWriter(path) as writer:` plus `sheet_name=` writes several sheets to one file. `with` saves and closes it, like C# `using`.
+- `mode="w"` (default) replaces the file; `mode="a"` adds to an existing one.
+- `openpyxl` must be installed, but not imported.
+- `PermissionError` usually means the workbook is open in Excel.
