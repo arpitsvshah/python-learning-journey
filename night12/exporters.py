@@ -3,6 +3,7 @@
 from typing import Protocol
 
 from models import Resource
+from collections import Counter
 
 
 class Exporter(Protocol):
@@ -23,6 +24,13 @@ class MarkdownExporter:
         print("|---|---|---|---|")
         for r in resources:
             print(f"| {r.name} | {r.type} | {r.environment} | {r.owner} |")
+
+
+class SummaryExporter:
+    def export(self, resources: list[Resource]) -> None:
+        counts = Counter(r.environment or "(none)" for r in resources)
+        for env, count in counts.most_common():
+            print(env, ":", count)
 
 
 def run_export(exporter: Exporter, resources: list[Resource]) -> None:
