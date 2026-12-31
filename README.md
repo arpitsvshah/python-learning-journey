@@ -8,6 +8,7 @@ I'm a Power Platform / SharePoint / .NET developer learning Python **in public**
 ## ⭐ Highlights so far
 - **Local AI, fully offline** ([night08](night08/)): Qwen3 8B running on my laptop with Ollama, called from Python over localhost. Enabling the Arc 140V integrated GPU doubled the speed: **8 → 16 tokens/s**.
 - **Inventory report** ([night09](night09/)): reads an app and flow export and flags stale, turned-off and orphaned resources.
+- **Excel governance report** ([night14](night14/)): joins the inventory to owner details and exports a workbook with summary, inventory, cleanup and leavers sheets.
 
 ## 🗺️ Roadmap
 | Weeks | Focus | Status |
@@ -35,6 +36,7 @@ I'm a Power Platform / SharePoint / .NET developer learning Python **in public**
 | 11 | .venv, pip, requirements.txt, modules & packages | [night11](night11/) |
 | 12 | Classes, @dataclass, duck typing (Protocol) | [night12](night12/) |
 | 13 | pandas intro: read CSV/Excel, select, filter, missing values | [night13](night13/) |
+| 14 | pandas groupby, merge, multi-sheet Excel report | [night14](night14/) |
 
 ## 💡 C# → Python notes
 Nightly notes on what's different coming from C#: [notes.md](notes.md)
