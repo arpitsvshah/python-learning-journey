@@ -39,7 +39,7 @@ class Resource:
 
 
 def load_resources(path: Path) -> list[Resource]:
-    with path.open(newline="", encoding="utf=-8") as f:
+    with path.open(newline="", encoding="utf-8") as f:
         return [Resource.from_row(row) for row in csv.DictReader(f)]
 
 
