@@ -120,3 +120,32 @@
 - `class Exporter(Protocol)` describes the shape; Pylance checks it while typing. Python doesn't check it at runtime: a wrong object gives `AttributeError` only when the method is called.
 - `...` = placeholder body, "signature only" (like `;` on a C# interface member). `pass` = "intentionally does nothing".
 - New output = new class with `export()`; `run_export` doesn't change (open/closed).
+
+
+## Night 13 — pandas intro
+
+**Basics**
+- DataFrame = a table (like `DataTable`), Series = one column.
+- `df["name"]` gives a Series; `df[["name", "owner"]]` gives a DataFrame.
+- Look first: `df.head()`, `df.shape` (rows, columns), `df.info()` (column types and missing values).
+
+**Filtering (LINQ `Where`)**
+- `df["environment"] == "PROD"` doesn't filter. It gives True/False per row (a mask).
+- `df[mask]` keeps the full rows where the mask is True. `mask.sum()` counts them.
+- Combine masks with `&`, `|`, `~`, not `and`, `or`, `not` ("truth value of a Series is ambiguous").
+- Put brackets around each condition: `(df["type"] == "Flow") & (df["state"] == "Off")`.
+- `.isin([...])` matches any value in a list; `.str.contains("...")` searches text.
+- Filtering keeps the original row labels (8, 10...), it doesn't renumber from 0.
+
+**`.loc[rows, columns]`**
+- Filters rows and picks columns in one step: `df.loc[df["owner"].isna(), ["name", "environment"]]`.
+- Use `.loc` to change values. `df[mask]["owner"] = ...` changes a temporary copy, not `df`.
+
+**Missing values and dates**
+- Blank CSV cells become `NaN`, not `""`. Use `.isna()` / `.notna()`.
+- `parse_dates=["last_used"]` loads real dates; `(TODAY - df["last_used"]).dt.days` gives days unused.
+
+**Excel**
+- `read_excel` / `to_excel` need `openpyxl`. `index=False` leaves out the row labels.
+- `>>>` is the Python prompt, `PS>` is PowerShell: start `python` before pasting Python code.
+- Booleans are `True` / `False` (capitalised, unlike C#).
