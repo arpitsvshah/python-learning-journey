@@ -1,7 +1,7 @@
 from datetime import date
 from pathlib import Path
 
-from exporters import ConsoleExporter, MarkdownExporter, run_export
+from exporters import ConsoleExporter, MarkdownExporter, SummaryExporter, run_export
 from models import Environment, load_resources
 
 DATA = Path(__file__).parent / "data" / "apps.csv"
@@ -23,6 +23,9 @@ def main() -> None:
     run_export(ConsoleExporter(), stale)
     print()
     run_export(MarkdownExporter(), stale)
+    print()
+    run_export(SummaryExporter(), resources)
+
 
 if __name__ == "__main__":
     main()
