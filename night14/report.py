@@ -2,7 +2,6 @@
 
 from pathlib import Path
 import pandas as pd
-from rich.pretty import pprint
 
 HERE = Path(__file__).parent
 INVENTORY = HERE / "data" / "inventory_sample.csv"
@@ -64,10 +63,10 @@ def main() -> None:
 
     print("\n# 5. One workbook, three sheets")
     with pd.ExcelWriter(OUTPUT, datetime_format="yyyy-mm-dd") as writer:
-        summary.to_excel(writer, sheet_name="summary", index=False)
+        summary.to_excel(writer, sheet_name="Summary", index=False)
         full.to_excel(writer, sheet_name="Inventory", index=False)
-        cleanup_candidates(full).to_excel(writer, sheet_name="cleanup", index=False)
-    print(f"\n Saved {OUTPUT.name} with three sheets: summary, Inventory, cleanup.")
+        cleanup_candidates(full).to_excel(writer, sheet_name="Cleanup", index=False)
+    print(f"\n Saved {OUTPUT.name} with three sheets: Summary, Inventory, Cleanup.")
 
     print("\n Challenge 1: Leavers: list everything owned by someone whose status is Left. Expect 2 rows.")
     leavers = full.query("status == 'Left'")

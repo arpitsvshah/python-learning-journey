@@ -6,3 +6,4 @@ __pycache__/
 *.xlsx
 # ...except samples kept on purpose
 !night14/sample/*.xlsx
+~$*
