@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 .venv/
 .env
+# Generated reports
+*.xlsx
+# ...except samples kept on purpose
+!night14/sample/*.xlsx
