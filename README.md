@@ -13,7 +13,7 @@ I'm a Power Platform / SharePoint / .NET developer learning Python **in public**
 | Weeks | Focus | Status |
 |---|---|---|
 | 1–2 | Python fundamentals, functions, files, first local AI | ✅ Done |
-| 3 | Tooling (venv, pip), classes, pandas | ⏳ Next |
+| 3 | Tooling (venv, pip), classes, pandas | ⏳ In progress |
 | 4 | Governance report + local AI summary | |
 | 5–7 | Dataverse & Graph APIs, AI failed-flow analyser | |
 | 8–9 | FastAPI + Power Apps custom connector | |
@@ -34,12 +34,13 @@ I'm a Power Platform / SharePoint / .NET developer learning Python **in public**
 | 10 | 📣 Week 2 write-up | [Blog: C# vs Python, 5 things that caught me out](https://arpitshah.me/c-vs-python-5-things-that-caught-me-out/) |
 | 11 | .venv, pip, requirements.txt, modules & packages | [night11](night11/) |
 | 12 | Classes, @dataclass, duck typing (Protocol) | [night12](night12/) |
+| 13 | pandas intro: read CSV/Excel, select, filter, missing values | [night13](night13/) |
 
 ## 💡 C# → Python notes
 Nightly notes on what's different coming from C#: [notes.md](notes.md)
 
 ## 🛠️ Stack
-Python 3.15 · VS Code · Git/GitHub · Ollama (Qwen3 8B, local) · coming next: pandas, FastAPI
+Python 3.15 · pandas · VS Code · Git/GitHub · Ollama (Qwen3 8B, local) · coming next: FastAPI
 
 ## 🤝 Connect
 [LinkedIn](https://www.linkedin.com/in/arpitsshah) · [Blog](https://arpitshah.me)
