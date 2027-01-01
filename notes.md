@@ -181,3 +181,12 @@
 ## Night 15: Week 3 recap
 - Power Query → pandas: Filter Rows = mask, Group By = groupby + agg, Merge = merge, Close & Load = to_excel
 - Two silent defaults: groupby drops blanks (`dropna=False`), merge is an inner join (`how="left"`)
+
+## Night 16 — calling a local AI model
+- `ollama` library: `Client(host=...).chat(model, messages, ...)`; the answer is in `response.message.content`
+- system message = role and rules; user message = the question
+- `think=False` skips Qwen3's reasoning; low `temperature` = more consistent answers
+- Better prompts: give a role, the data and an exact output format
+- The model can be wrong: check its claims against the data
+- `load_dotenv()` + `os.getenv("NAME", "default")` reads settings; values are always strings
+- `ConnectionError` = Ollama isn't running; `ResponseError` = e.g. model not found
