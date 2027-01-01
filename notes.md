@@ -177,3 +177,7 @@
 - `mode="w"` (default) replaces the file; `mode="a"` adds to an existing one.
 - `openpyxl` must be installed, but not imported.
 - `PermissionError` usually means the workbook is open in Excel.
+
+## Night 15: Week 3 recap
+- Power Query → pandas: Filter Rows = mask, Group By = groupby + agg, Merge = merge, Close & Load = to_excel
+- Two silent defaults: groupby drops blanks (`dropna=False`), merge is an inner join (`how="left"`)

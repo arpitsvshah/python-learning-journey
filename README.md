@@ -14,8 +14,8 @@ I'm a Power Platform / SharePoint / .NET developer learning Python **in public**
 | Weeks | Focus | Status |
 |---|---|---|
 | 1–2 | Python fundamentals, functions, files, first local AI | ✅ Done |
-| 3 | Tooling (venv, pip), classes, pandas | ⏳ In progress |
-| 4 | Governance report + local AI summary | |
+| 3 | Tooling (venv, pip), classes, pandas | ✅ Done |
+| 4 | Governance report + local AI summary | ⏳ Next |
 | 5–7 | Dataverse & Graph APIs, AI failed-flow analyser | |
 | 8–9 | FastAPI + Power Apps custom connector | |
 | 10–12 | RAG policy bot + AI agent (running locally) | |
@@ -37,6 +37,7 @@ I'm a Power Platform / SharePoint / .NET developer learning Python **in public**
 | 12 | Classes, @dataclass, duck typing (Protocol) | [night12](night12/) |
 | 13 | pandas intro: read CSV/Excel, select, filter, missing values | [night13](night13/) |
 | 14 | pandas groupby, merge, multi-sheet Excel report | [night14](night14/) |
+| 15 | 📣 Week 3 write-up | [Blog: pandas is Power Query for developers](https://arpitshah.me/pandas-power-query-for-developers/) |
 
 ## 💡 C# → Python notes
 Nightly notes on what's different coming from C#: [notes.md](notes.md)
